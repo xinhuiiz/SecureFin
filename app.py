@@ -46,12 +46,15 @@ def register():
     
         #check for empty username or password
         if not username or not password:
+            logging.warning("Registration rejected: missing required field")
             return render_template("register.html",message="Please fill in all required fields.")
         #check username length
         elif not 8<=len(username)<=15:
+            logging.warning("Registration rejected: invalid username length")
             return render_template("register.html",message="Username must contain 8 to 15 characters.")
         #check username characters
         elif not username.isalnum():
+            logging.warning("Registration rejected: invalid username characters")
             return render_template("register.html",message="Username must contain only letters and numbers.")
         #check whether username already exists
         conn = None
@@ -75,6 +78,7 @@ def register():
         
         #check password requirements
         elif not 15 <= len(password) <= 64:
+            logging.warning("Registration rejected: invalid password length")
             return render_template("register.html", message="Password must contain 15 to 64 characters.")
         
         password_hash=generate_password_hash(password, method="scrypt:131072:8:1")
@@ -110,6 +114,7 @@ def login():
 
         #check for empty fields
         if not username or not password:
+            logging.warning("Login failed: missing required fields")
             return render_template("login.html", message="Please fill in all required fields.")
 
         #retrieve existing user
