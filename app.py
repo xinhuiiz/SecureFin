@@ -170,5 +170,18 @@ def admin():
        return "Access denied.", 403
      return render_template("admin.html", username=session.get("username"))
  
+#Logout function
+@app.route("/logout")
+def logout():
+    session.clear()
+    logging.info("User logged out successfully")
+    return redirect(url_for("login"))
+
+#Internal server error handler
+@app.errorhandler(500)
+def internal_server_error(error):
+    logging.error("Unexpected internal server error")
+    return "An unexpected error occurred. Please try again later.", 500
+
 if __name__=="__main__":
     app.run(debug=False)
