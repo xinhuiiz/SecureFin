@@ -160,21 +160,29 @@ def login():
 #Customer dashboard function
 @app.route("/dashboard")
 def dashboard():
-     if not session.get("user_id"):
-       return redirect(url_for("login"))
-     if session.get("role") != "customer":
-       return logging.warning("Access denied.", 403)
-     return render_template("dashboard.html", username=session.get("username"))
+    if not session.get("user_id"):
+        logging.warning("Unauthenticated access attempt: customer dashboard")
+        return redirect(url_for("login"))
+
+    if session.get("role") != "customer":
+        logging.warning("Unauthorised access attempt: customer dashboard")
+        return "Access denied.", 403
+
+    return render_template("dashboard.html", username=session.get("username"))
 
 #Admin dashboard function
 @app.route("/admin")
 def admin():
-     if not session.get("user_id"):
-       return redirect(url_for("login"))
-     if session.get("role") != "admin":
-       return logging.warning("Access denied.", 403)
-     return render_template("admin.html", username=session.get("username"))
- 
+    if not session.get("user_id"):
+        logging.warning("Unauthenticated access attempt: administrator dashboard")
+        return redirect(url_for("login"))
+
+    if session.get("role") != "admin":
+        logging.warning("Unauthorised access attempt: administrator dashboard")
+        return "Access denied.", 403
+
+    return render_template("admin.html", username=session.get("username"))
+
 #Logout function
 @app.route("/logout")
 def logout():
