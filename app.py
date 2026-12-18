@@ -74,11 +74,8 @@ def register():
             return render_template("register.html", message="Username already exists. Please choose another username.")
         
         #check password requirements
-        elif (not 8 <= len(password) <= 15
-              or not any(char.isalpha() for char in password)
-              or not any(char.isdigit() for char in password)
-              or not any(char in "!@#$%&*/?" for char in password)):
-            return render_template("register.html", message="Password must contain 8 to 15 characters, including at least one letter, one number and one special character.")
+        elif not 15 <= len(password) <= 64:
+            return render_template("register.html", message="Password must contain 15 to 64 characters.")
         
         password_hash=generate_password_hash(password)
         
