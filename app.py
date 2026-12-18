@@ -116,6 +116,11 @@ def login():
         if not username or not password:
             logging.warning("Login failed: missing required fields")
             return render_template("login.html", message="Please fill in all required fields.")
+        elif (not 8 <= len(username) <= 15
+              or not username.isalnum()
+              or len(password) > 64):
+            logging.warning("Login failed: invalid input format")
+            return render_template("login.html", message="Invalid username or password.")
 
         #retrieve existing user
         conn = None
@@ -144,15 +149,19 @@ def login():
         session["user_id"] = user[0]
         session["username"] = user[1]
         session["role"] = user[3]
-        logging.info(
-            "Login successful: user_id=%s, role=%s, method=password",
-            user[0], user[3]
-            )
         
         #redirect based on user role
         if user[3] == "admin":
+            logging.info(
+                "Login successful: user_id=%s, role=%s, method=password",
+                user[0], user[3]
+                )
             return redirect(url_for("admin"))
         elif user[3] == "customer":
+            logging.info(
+                "Login successful: user_id=%s, role=%s, method=password",
+                user[0], user[3]
+            )
             return redirect(url_for("dashboard"))
         else:
             logging.warning("Login rejected: invalid user role")
@@ -169,7 +178,7 @@ def dashboard():
         return redirect(url_for("login"))
 
     if session.get("role") != "customer":
-        logging.warning("Unauthorised access attempt: customer dashboard,, user_id=%s, role=%s",
+        logging.warning("Unauthorised access attempt: customer dashboard, user_id=%s, role=%s",
                         session.get("user_id"), session.get("role")
                         )
         return "Access denied.", 403
@@ -184,7 +193,9 @@ def admin():
         return redirect(url_for("login"))
 
     if session.get("role") != "admin":
-        logging.warning("Unauthorised access attempt: administrator dashboard")
+        logging.warning("Unauthorised access attempt: administrator dashboard, user_id=%s, role=%s",
+        session.get("user_id"), session.get("role")
+)
         return "Access denied.", 403
 
     return render_template("admin.html", username=session.get("username"))
@@ -195,10 +206,7 @@ def logout():
     logging.info("Logout: user_id=%s, role=%s",
         session.get("user_id"), session.get("role")
     )
-    
     session.clear()
-    session.clear()
-    logging.info("User logged out successfully")
     return redirect(url_for("login"))
 
 #Internal server error handler
