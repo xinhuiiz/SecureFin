@@ -16,29 +16,34 @@ confirm_password = getpass("Confirm administrator password: ")
 
 #Check for empty username or password
 if not username or not password:
+    logging.warning("Administrator registration rejected: missing required fields")
     print("Please fill in all required fields.")
     raise SystemExit(1)
 
 #Check username length
 elif not 8 <= len(username) <= 15:
+    logging.warning("Administrator registration rejected: invalid username length")
     print("Username must contain 8 to 15 characters.")
     raise SystemExit(1)
 
 #Check username characters
 elif not username.isalnum():
+    logging.warning("Administrator registration rejected: invalid username characters")
     print("Username must contain only letters and numbers.")
     raise SystemExit(1)
 
 #Check password requirements
 elif not 15 <= len(password) <= 64:
+    logging.warning("Administrator registration rejected: invalid password length")
     print("Password must contain 15 to 64 characters.")
     raise SystemExit(1)
     
 #Check password confirmation
 if password != confirm_password:
+    logging.warning("Administrator registration rejected: passwords do not match")
     print("Passwords do not match.")
     raise SystemExit(1)
-
+    
 #Hash administrator password
 password_hash = generate_password_hash(password, method="scrypt:131072:8:1")
 
