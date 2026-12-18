@@ -77,7 +77,7 @@ def register():
         elif not 15 <= len(password) <= 64:
             return render_template("register.html", message="Password must contain 15 to 64 characters.")
         
-        password_hash=generate_password_hash(password)
+        password_hash=generate_password_hash(password, method="scrypt:131072:8:1")
         
         conn = None
         try:
