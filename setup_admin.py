@@ -43,7 +43,7 @@ if password != confirm_password:
     logging.warning("Administrator registration rejected: passwords do not match")
     print("Passwords do not match.")
     raise SystemExit(1)
-    
+
 #Hash administrator password
 password_hash = generate_password_hash(password, method="scrypt:131072:8:1")
 
