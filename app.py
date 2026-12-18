@@ -158,7 +158,7 @@ def dashboard():
      if not session.get("user_id"):
        return redirect(url_for("login"))
      if session.get("role") != "customer":
-       return "Access denied.", 403
+       return logging.warning("Access denied.", 403)
      return render_template("dashboard.html", username=session.get("username"))
 
 #Admin dashboard function
@@ -167,7 +167,7 @@ def admin():
      if not session.get("user_id"):
        return redirect(url_for("login"))
      if session.get("role") != "admin":
-       return "Access denied.", 403
+       return logging.warning("Access denied.", 403)
      return render_template("admin.html", username=session.get("username"))
  
 #Logout function
