@@ -144,7 +144,10 @@ def login():
         session["user_id"] = user[0]
         session["username"] = user[1]
         session["role"] = user[3]
-        logging.info("Login successful")
+        logging.info(
+            "Login successful: user_id=%s, role=%s, method=password",
+            user[0], user[3]
+            )
         
         #redirect based on user role
         if user[3] == "admin":
@@ -152,6 +155,7 @@ def login():
         elif user[3] == "customer":
             return redirect(url_for("dashboard"))
         else:
+            logging.warning("Login rejected: invalid user role")
             session.clear()
             return "Access denied.", 403        
 
@@ -165,7 +169,9 @@ def dashboard():
         return redirect(url_for("login"))
 
     if session.get("role") != "customer":
-        logging.warning("Unauthorised access attempt: customer dashboard")
+        logging.warning("Unauthorised access attempt: customer dashboard,, user_id=%s, role=%s",
+                        session.get("user_id"), session.get("role")
+                        )
         return "Access denied.", 403
 
     return render_template("dashboard.html", username=session.get("username"))
@@ -186,6 +192,11 @@ def admin():
 #Logout function
 @app.route("/logout")
 def logout():
+    logging.info("Logout: user_id=%s, role=%s",
+        session.get("user_id"), session.get("role")
+    )
+    
+    session.clear()
     session.clear()
     logging.info("User logged out successfully")
     return redirect(url_for("login"))
