@@ -12,9 +12,13 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(minutes=30)
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
 
 logging.basicConfig(
-    filename="security.log",
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler("security.log"),
+        logging.StreamHandler()
+    ],
+    force=True
 )
 
 #Create the SQLite database
