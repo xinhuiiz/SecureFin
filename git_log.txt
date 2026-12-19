@@ -1,0 +1,101 @@
+commit 18960f3d4f06cddd97f59c5dd085a269ede4a106
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 16:26:22 2026 +0800
+
+    final updates
+
+commit 308c7e178eeaeb4d6e850ac1b260d7d3a2dec32c
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 16:16:14 2026 +0800
+
+    update on admin setup
+
+commit ad37d2ad5a59ebe1ec79b9471c40d1942442c050
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 16:08:06 2026 +0800
+
+    logging
+
+commit 9efe65aeea0dd8623a9ce17962a98dc09eb6d79c
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 16:04:22 2026 +0800
+
+    updates on logging
+
+commit 98255d45f6d2c2dc8d745c34988491be8dcea65d
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:56:01 2026 +0800
+
+    log updates
+
+commit 3a48ba6e5cef4e50f657f198d88163f31a2d61f9
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:52:02 2026 +0800
+
+    secure fin database
+
+commit ef2a5d2a90b95d3202150f4796a57f318f3962c8
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:51:53 2026 +0800
+
+    admin separate registration not on website
+
+commit 3f4b276a552036f7f3f715617118c889a7c21eeb
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:51:38 2026 +0800
+
+    update logging system
+
+commit a23fccfcda99947a429ffc91fd51485171d5c69b
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:46:56 2026 +0800
+
+    logging updates
+
+commit 2063d978b65dad8541e7c5e0779d435c88a7498a
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:39:21 2026 +0800
+
+    Update app.py
+
+commit 63baab4f8eb1dd5c31520c9893100986fa0dff5a
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 15:32:19 2026 +0800
+
+    customer html
+
+commit b7d1124f6022d5849a79c38567aa9e178d358994
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 14:59:05 2026 +0800
+
+    login html
+
+commit 007adad071714341311ad3df0298f61018abadf4
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 14:58:50 2026 +0800
+
+    update app.py
+
+commit f66f18b9d5e686487b95afd7751522f87d4e0339
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 14:41:14 2026 +0800
+
+    Home Html
+
+commit 626b752ddfc6111dff85cfe501b1750d142292a8
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 14:40:21 2026 +0800
+
+    Login function, register function
+
+commit fdf32df7739fd26534a8c1e889d42c193fbeb69c
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 14:26:56 2026 +0800
+
+    For registration page
+
+commit 8aed63332e499b4acaf687f26fe76bd13d25c0d2
+Author: xinhuiiz <chingxinhui158@gmail.com>
+Date:   Fri Dec 18 09:42:28 2026 +0800
+
+    Initial commit
